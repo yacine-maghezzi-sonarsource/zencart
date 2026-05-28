@@ -152,7 +152,7 @@
             rows = [$elements];
 
         // take note of scroll position
-        var scrollTop = $(window).scrollTop(),
+        var scrollTop = $(globalThis).scrollTop(),
             htmlHeight = $('html').outerHeight(true);
 
         // get hidden parents
@@ -210,7 +210,10 @@
             var $row = $(row),
                 targetHeight = 0;
 
-            if (!opts.target) {
+            if (opts.target) {
+                // if target set, use the height of the target element
+                targetHeight = opts.target.outerHeight(false);
+            } else {
                 // skip apply to rows with only one item
                 if (opts.byRow && $row.length <= 1) {
                     $row.css(opts.property, '');
@@ -240,9 +243,6 @@
                     // revert display block
                     $that.css('display', '');
                 });
-            } else {
-                // if target set, use the height of the target element
-                targetHeight = opts.target.outerHeight(false);
             }
 
             // iterate the row and apply the height to all elements
@@ -274,7 +274,7 @@
 
         // restore scroll position if enabled
         if (matchHeight._maintainScroll) {
-            $(window).scrollTop((scrollTop / htmlHeight) * $('html').outerHeight(true));
+            $(globalThis).scrollTop((scrollTop / htmlHeight) * $('html').outerHeight(true));
         }
 
         return this;
@@ -330,7 +330,7 @@
         // where the viewport width hasn't actually changed
         // fixes an event looping bug in IE8
         if (event && event.type === 'resize') {
-            var windowWidth = $(window).width();
+            var windowWidth = $(globalThis).width();
             if (windowWidth === _previousResizeWidth) {
                 return;
             }
@@ -356,12 +356,12 @@
     $(matchHeight._applyDataApi);
 
     // update heights on load and resize events
-    $(window).bind('load', function(event) {
+    $(globalThis).bind('load', function(event) {
         matchHeight._update(false, event);
     });
 
     // throttled update heights on resize events
-    $(window).bind('resize orientationchange', function(event) {
+    $(globalThis).bind('resize orientationchange', function(event) {
         matchHeight._update(true, event);
     });
 
