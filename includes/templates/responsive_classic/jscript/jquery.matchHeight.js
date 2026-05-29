@@ -19,7 +19,7 @@
 
     var _parse = function(value) {
         // parse value and convert NaN to 0
-        return parseFloat(value) || 0;
+        return Number.parseFloat(value) || 0;
     };
 
     /*
@@ -38,7 +38,7 @@
         $elements.each(function(){
             var $that = $(this),
                 top = $that.offset().top - _parse($that.css('margin-top')),
-                lastRow = rows.length > 0 ? rows[rows.length - 1] : null;
+                lastRow = rows.length > 0 ? rows.at(-1) : null;
 
             if (lastRow === null) {
                 // first item on the row, so just push it
@@ -274,7 +274,7 @@
 
         // restore scroll position if enabled
         if (matchHeight._maintainScroll) {
-            $(window).scrollTop((scrollTop / htmlHeight) * $('html').outerHeight(true));
+            $(globalThis).scrollTop((scrollTop / htmlHeight) * $('html').outerHeight(true));
         }
 
         return this;
