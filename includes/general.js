@@ -86,14 +86,14 @@ function IsValidDate(DateToCheck, FormatString) {
   }
 
   for (i=0; i<strSeparatorArray.length; i++) {
-    if (strFormatString.indexOf(strSeparatorArray[i]) != -1) {
+    if (strFormatString.includes(strSeparatorArray[i])) {
       intFormatSeparatorIdx = i;
       break;
     }
   }
 
   for (i=0; i<strSeparatorArray.length; i++) {
-    if (strDateToCheck.indexOf(strSeparatorArray[i]) != -1) {
+    if (strDateToCheck.includes(strSeparatorArray[i])) {
       intDateSeparatorIdx = i;
       break;
     }
@@ -129,10 +129,10 @@ function IsValidDate(DateToCheck, FormatString) {
     }
   } else {
     if (FormatString.length > 7) {
-      if (strFormatString.indexOf('mmm') == -1) {
-        strMonth = strDateToCheck.substring(strFormatString.indexOf('mm'), 2);
-      } else {
+      if (strFormatString.includes('mmm')) {
         strMonth = strDateToCheck.substring(strFormatString.indexOf('mmm'), 3);
+      } else {
+        strMonth = strDateToCheck.substring(strFormatString.indexOf('mm'), 2);
       }
 
       strDay = strDateToCheck.substring(strFormatString.indexOf('dd'), 2);
